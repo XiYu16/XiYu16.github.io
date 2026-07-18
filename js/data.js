@@ -54,9 +54,6 @@ const awards = [
         category: "service"
     },
     {
-        date: "2025-12",
-    },
-    {
         date: "2026-05",
         titleZh: "广东省程序设计竞赛（GDCPC）三等奖",
         titleEn: "Third Prize, Guangdong Provincial Programming Contest (GDCPC)",
@@ -85,9 +82,6 @@ const awards = [
         titleZh: "GPLT团体程序设计天梯赛广东省二等奖",
         titleEn: "Guangdong Provincial Second Prize, Group Programming Ladder Tournament (GPLT)",
         category: "competition"
-    },
-    {
-        date: "2026-05",
     },
     {
         date: "2026-06",
@@ -144,10 +138,6 @@ const experiences = [
         titleEn: "Vice Monitor",
         orgZh: "25级新才班（TOP Class），深圳技术大学",
         orgEn: "TOP Class (Grade 2025), Shenzhen Technology University"
-    },
-    {
-        periodZh: "2026.06 至今",
-        periodEn: "2026.06 — Present",
     }
 ];
 

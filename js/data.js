@@ -55,9 +55,6 @@ const awards = [
     },
     {
         date: "2025-12",
-        titleZh: "乒乓球校长杯第六名",
-        titleEn: "6th Place, President's Cup Table Tennis Tournament",
-        category: "sport"
     },
     {
         date: "2026-05",
@@ -91,9 +88,6 @@ const awards = [
     },
     {
         date: "2026-05",
-        titleZh: "乒乓球校长杯第三名",
-        titleEn: "3rd Place, President's Cup Table Tennis Tournament",
-        category: "sport"
     },
     {
         date: "2026-06",
@@ -154,10 +148,6 @@ const experiences = [
     {
         periodZh: "2026.06 至今",
         periodEn: "2026.06 — Present",
-        titleZh: "乒乓球校队女队队长",
-        titleEn: "Captain, Women's Table Tennis Team",
-        orgZh: "深圳技术大学",
-        orgEn: "Shenzhen Technology University"
     }
 ];
 

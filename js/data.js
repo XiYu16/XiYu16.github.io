@@ -185,7 +185,7 @@ const publications = [
     {
         title: "A Conformal Selective Diagnosis Framework for Reliable Bearing Fault Identification Under Domain Shift",
         authors: "<me>Xi Yu</me><sup>1,†</sup>, Haotong Luan<sup>1,†,‡</sup>, Keyi Chen<sup>1,†</sup>, Anran Lu<sup>1</sup>, Hongtao Zhang<sup>3</sup>, Yu Lu<sup>1,2,*</sup>, Jianwu Chen<sup>1,*</sup>, and Yuan Gao<sup>4</sup>",
-        venue: "IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+        venue: "IEEE International Conference on Systems, Man, and Cybernetics (SMC) (CCF-C)",
         year: 2026,
         type: "conference",
         links: {

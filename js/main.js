@@ -326,12 +326,11 @@ function renderNews() {
     const typeIcon = { paper: '📄', award: '🏆', talk: '🎤', other: '📌' };
     const typeEmoji = { paper: '📄', award: '🏆', talk: '🎤', other: '📌' };
 
-    const sorted = [...news].sort((a, b) => new Date(b.date) - new Date(a.date));
+    const sorted = [...news].sort((a, b) => b.date.localeCompare(a.date));
 
     list.innerHTML = sorted.map(item => {
-        const d = new Date(item.date);
-        const pad = n => String(n).padStart(2, '0');
-        const dateStr = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+        const [y, m, day] = item.date.split('-');
+        const dateStr = day ? `${y}.${m.padStart(2, '0')}.${day.padStart(2, '0')}` : `${y}.${m.padStart(2, '0')}`;
 
         return `
             <div class="news-item reveal">
@@ -409,12 +408,11 @@ function renderAwards() {
 
     const categoryEmoji = { academic: '🎓', competition: '🏅', sport: '🏓', service: '🌟' };
 
-    const sorted = [...awards].sort((a, b) => new Date(b.date) - new Date(a.date));
+    const sorted = [...awards].sort((a, b) => b.date.localeCompare(a.date));
 
     list.innerHTML = sorted.map(item => {
-        const d = new Date(item.date);
-        const pad = n => String(n).padStart(2, '0');
-        const dateStr = `${d.getFullYear()}.${pad(d.getMonth() + 1)}`;
+        const [y, m] = item.date.split('-');
+        const dateStr = `${y}.${m.padStart(2, '0')}`;
 
         return `
             <div class="news-item reveal">

@@ -61,6 +61,13 @@ function applyLanguage() {
         riLabel.textContent = currentLang === 'zh' ? '研究方向' : 'Research Interests';
     }
 
+    const pubLegend = document.getElementById('pub-legend');
+    if (pubLegend) {
+        pubLegend.textContent = currentLang === 'zh'
+            ? '注：† 共同第一作者 · ‡ 项目负责人 · * 通讯作者'
+            : '† Equal contribution · ‡ Project lead · * Corresponding author';
+    }
+
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     document.title = 'Xi Yu | 余玺';
     updateLangToggleUI();
@@ -217,8 +224,8 @@ function renderPersonalInfo() {
     const aboutPara = document.getElementById('about-paragraph');
     if (aboutPara) {
         aboutPara.innerHTML = currentLang === 'zh'
-            ? `我是<strong>深圳技术大学未来技术学院</strong>2025级本科生。我对<span class="hl">人工智能</span>与<span class="hl">机器学习</span>充满热情，致力于探索前沿技术并应用于实际问题。`
-            : `I am an undergraduate student (Class of 2025) at the <strong>Future Technology School, Shenzhen Technology University</strong>. I am passionate about <span class="hl">artificial intelligence</span> and <span class="hl">machine learning</span>, dedicated to exploring cutting-edge technologies and applying them to real-world problems.`;
+            ? `我是<strong>深圳技术大学未来技术学院</strong>2025级本科生，现于<strong>IID-个性化智能实验室</strong>担任本科生研究助理（指导教师：何秀强教授、唐兴副教授）。我的研究兴趣主要聚焦于<span class="hl">大模型智能体（Agent）</span>、<span class="hl">智能体记忆（Memory）</span>、<span class="hl">个性化智能</span>以及<span class="hl">机器学习</span>相关方法。`
+            : `I am an undergraduate student (Class of 2025) at the <strong>Future Technology School, Shenzhen Technology University</strong>, and an Undergraduate Research Assistant at the <strong>IID — Personalized Intelligence Lab</strong> under the supervision of Prof. Xiuqiang He and Assoc. Prof. Xing Tang. My research focuses on <span class="hl">LLM agents</span>, <span class="hl">agent memory</span>, <span class="hl">personalization</span>, and <span class="hl">machine learning</span>.`;
     }
 
     const links = document.querySelectorAll('.hero-link');

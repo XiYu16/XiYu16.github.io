@@ -15,9 +15,9 @@ const personalInfo = {
     email: "hhFishh@outlook.com",
     bioZh: "深圳技术大学未来技术学院2025级本科生。对人工智能与机器学习充满热情，致力于探索前沿技术并应用于实际问题。",
     bioEn: "An undergraduate student (Class of 2025) at the Future Technology School, Shenzhen Technology University. Passionate about artificial intelligence and machine learning, dedicated to exploring cutting-edge technologies and applying them to real-world problems.",
-    googleScholar: "#",  // 替换为你的 Google Scholar 链接
-    scholarId: "",        // 你的 Google Scholar user ID（用于获取引用数，可选）
-    github: "https://github.com/XiYu16",          // 替换为你的 GitHub 链接
+    googleScholar: "https://scholar.google.com/citations?user=BSnzX8MAAAAJ",
+    scholarId: "BSnzX8MAAAAJ",
+    github: "https://github.com/XiYu16",
     orcid: "#",           // 替换为你的 ORCID 链接
     citationCount: null,  // 引用次数，填数字自动显示；填 null 则隐藏
 };
@@ -97,12 +97,6 @@ const awards = [
     },
     {
         date: "2026-06",
-        titleZh: "中国国际大学生创新大赛未来技术学院三等奖",
-        titleEn: "Third Prize, China International College Students' Innovation Competition (Future Technology School)",
-        category: "competition"
-    },
-    {
-        date: "2026-06",
         titleZh: "码蹄杯程序设计竞赛广东省三等奖",
         titleEn: "Third Prize (Guangdong), Mati Cup Programming Contest",
         category: "competition"
@@ -137,6 +131,14 @@ const awards = [
    - orgEn:     组织/单位英文（必填）
 */
 const experiences = [
+    {
+        periodZh: "2026.05 至今",
+        periodEn: "2026.05 — Present",
+        titleZh: "本科生研究助理",
+        titleEn: "Undergraduate Research Assistant",
+        orgZh: "IID-个性化智能实验室，深圳技术大学（指导教师：何秀强教授、唐兴副教授）",
+        orgEn: "IID — Personalized Intelligence Lab, Shenzhen Technology University (Advisors: Prof. Xiuqiang He & Assoc. Prof. Xing Tang)"
+    },
     {
         periodZh: "2025.09 ~ 2026.06",
         periodEn: "2025.09 — 2026.06",
@@ -173,11 +175,10 @@ const experiences = [
 
 /* ----- 研究方向 / Research Interests ----- */
 const researchInterests = [
-    { zh: "人工智能",        en: "Artificial Intelligence" },
+    { zh: "大模型智能体",    en: "LLM Agents" },
+    { zh: "智能体记忆",      en: "Agent Memory" },
+    { zh: "个性化智能",      en: "Personalization" },
     { zh: "机器学习",        en: "Machine Learning" },
-    { zh: "自然语言处理",    en: "Natural Language Processing" },
-    { zh: "大语言模型",      en: "Large Language Models" },
-    { zh: "多模态学习",      en: "Multi-Modal Learning" },
 ];
 
 /* ----- 教育背景 / Education ----- */
@@ -236,7 +237,8 @@ const publications = [
         year: 2026,
         type: "journal",
         links: {
-            paper: "https://doi.org/10.21203/rs.3.rs-10020788/v1"
+            paper: "https://doi.org/10.21203/rs.3.rs-10020788/v1",
+            pdf: "https://www.researchsquare.com/article/rs-10020788/latest.pdf"
         },
         tags: ["Coreset Selection", "Few-Shot Classification", "Algorithm Selection"],
         note: "Accepted 2026.10.14",
@@ -249,23 +251,23 @@ const publications = [
     },
     {
         title: "A Conformal Selective Diagnosis Framework for Reliable Bearing Fault Identification Under Domain Shift",
-        authors: "<me>Xi Yu</me><sup>1,†</sup>, Haotong Luan<sup>1,†,‡</sup>, Keyi Chen<sup>1,†</sup>, Anran Lu<sup>1</sup>, Hongtao Zhang<sup>3</sup>, Yu Lu<sup>1,2,*</sup>, Jianwu Chen<sup>1,*</sup>, and Yuan Gao<sup>4</sup>",
+        authors: "<me>Xi Yu</me><sup>†</sup>, Haotong Luan<sup>†,‡</sup>, Keyi Chen<sup>†</sup>, Anran Lu, Hongtao Zhang, Yu Lu<sup>*</sup>, Jianwu Chen<sup>*</sup>, and Yuan Gao",
         venue: "IEEE International Conference on Systems, Man, and Cybernetics (SMC) (CCF-C)",
         year: 2026,
         type: "conference",
         links: {
-            // paper: "#",  // 论文链接（待补充）
-            // pdf: "#",    // PDF 链接（待补充）
-            // code: "#",   // 代码链接（待补充）
-            // doi: "#",    // DOI 链接（待补充）
+            paper: "https://ieeexplore.ieee.org/document/11788660/",
+            doi: "https://doi.org/10.1109/SMC63593.2026.11788660"
         },
         tags: ["Fault Diagnosis", "Domain Shift", "Conformal Prediction"],
         note: "Accepted 2026.6.16",
         bibtex: `@inproceedings{yu2026conformal,
   title={A Conformal Selective Diagnosis Framework for Reliable Bearing Fault Identification Under Domain Shift},
-  author={Yu, Xi and Lu, Anran and Chen, Keyi and Luan, Haotong},
-  booktitle={IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
-  year={2026}
+  author={Yu, Xi and Luan, Haotong and Chen, Keyi and Lu, Anran and Zhang, Hongtao and Lu, Yu and Chen, Jianwu and Gao, Yuan},
+  booktitle={2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
+  pages={7446--7451},
+  year={2026},
+  doi={10.1109/SMC63593.2026.11788660}
 }`
     }
 ];

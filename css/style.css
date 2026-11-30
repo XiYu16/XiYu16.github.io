@@ -603,7 +603,13 @@ img {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
+}
+
+.pub-legend {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-bottom: 18px;
 }
 
 .pub-filters {

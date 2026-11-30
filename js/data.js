@@ -17,7 +17,7 @@ const personalInfo = {
     bioEn: "An undergraduate student (Class of 2025) at the Future Technology School, Shenzhen Technology University. Passionate about artificial intelligence and machine learning, dedicated to exploring cutting-edge technologies and applying them to real-world problems.",
     googleScholar: "#",  // 替换为你的 Google Scholar 链接
     scholarId: "",        // 你的 Google Scholar user ID（用于获取引用数，可选）
-    github: "https://github.com/Fish11-16",          // 替换为你的 GitHub 链接
+    github: "https://github.com/XiYu16",          // 替换为你的 GitHub 链接
     orcid: "#",           // 替换为你的 ORCID 链接
     citationCount: null,  // 引用次数，填数字自动显示；填 null 则隐藏
 };
@@ -31,6 +31,18 @@ const personalInfo = {
    - link:      链接，可选
 */
 const news = [
+    {
+        date: "2026-11-27",
+        contentZh: "论文 <em>Human-Aware Physical Intelligence for Adaptive Human–Robot Collaboration: Mechanisms, Applications and Challenges</em> 被 SmartBot 接收。",
+        contentEn: "Our paper <em>Human-Aware Physical Intelligence for Adaptive Human–Robot Collaboration: Mechanisms, Applications and Challenges</em> has been accepted by SmartBot.",
+        type: "paper"
+    },
+    {
+        date: "2026-10-14",
+        contentZh: "论文 <em>Validation-Aligned Coreset Selection for Budgeted Few-Shot Classification</em> 被 Scientific Reports 接收。",
+        contentEn: "Our paper <em>Validation-Aligned Coreset Selection for Budgeted Few-Shot Classification</em> has been accepted by Scientific Reports.",
+        type: "paper"
+    },
     {
         date: "2026-06-16",
         contentZh: "论文 <em>A Conformal Selective Diagnosis Framework for Reliable Bearing Fault Identification Under Domain Shift</em> 被 IEEE SMC 2026 接收。",
@@ -183,6 +195,41 @@ const education = [
 */
 const publications = [
     {
+        title: "Human-Aware Physical Intelligence for Adaptive Human–Robot Collaboration: Mechanisms, Applications and Challenges",
+        authors: "Haotong Luan, Hongjing Zhu, Zihe Wang, Jingting Gu, Haoliang Xu, Jie Zhang, <me>Xi Yu</me>, Jianwu Chen, and Kaiyan Zhang",
+        venue: "SmartBot",
+        year: 2026,
+        type: "journal",
+        links: {
+        },
+        tags: ["Physical Intelligence", "Human–Robot Collaboration"],
+        note: "Accepted 2026.11.27",
+        bibtex: `@article{luan2026human,
+  title={Human-Aware Physical Intelligence for Adaptive Human--Robot Collaboration: Mechanisms, Applications and Challenges},
+  author={Luan, Haotong and Zhu, Hongjing and Wang, Zihe and Gu, Jingting and Xu, Haoliang and Zhang, Jie and Yu, Xi and Chen, Jianwu and Zhang, Kaiyan},
+  journal={SmartBot},
+  year={2026}
+}`
+    },
+    {
+        title: "Validation-Aligned Coreset Selection for Budgeted Few-Shot Classification",
+        authors: "Haotong Luan, <me>Xi Yu</me>, Anran Lu, Keyi Chen, and Jianwu Chen",
+        venue: "Scientific Reports",
+        year: 2026,
+        type: "journal",
+        links: {
+            paper: "https://doi.org/10.21203/rs.3.rs-10020788/v1"
+        },
+        tags: ["Coreset Selection", "Few-Shot Classification", "Algorithm Selection"],
+        note: "Accepted 2026.10.14",
+        bibtex: `@article{luan2026validation,
+  title={Validation-Aligned Coreset Selection for Budgeted Few-Shot Classification},
+  author={Luan, Haotong and Yu, Xi and Lu, Anran and Chen, Keyi and Chen, Jianwu},
+  journal={Scientific Reports},
+  year={2026}
+}`
+    },
+    {
         title: "A Conformal Selective Diagnosis Framework for Reliable Bearing Fault Identification Under Domain Shift",
         authors: "<me>Xi Yu</me><sup>1,†</sup>, Haotong Luan<sup>1,†,‡</sup>, Keyi Chen<sup>1,†</sup>, Anran Lu<sup>1</sup>, Hongtao Zhang<sup>3</sup>, Yu Lu<sup>1,2,*</sup>, Jianwu Chen<sup>1,*</sup>, and Yuan Gao<sup>4</sup>",
         venue: "IEEE International Conference on Systems, Man, and Cybernetics (SMC) (CCF-C)",
@@ -224,7 +271,7 @@ const projects = [
     //     roleZh: "你的角色",
     //     roleEn: "Your Role",
     //     links: {
-    //         github: "https://github.com/Fish11-16",
+    //         github: "https://github.com/XiYu16",
     //         paper: "#",
     //         demo: "#"
     //     }

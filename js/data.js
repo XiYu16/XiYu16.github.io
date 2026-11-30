@@ -106,6 +106,24 @@ const awards = [
         titleZh: "码蹄杯程序设计竞赛广东省三等奖",
         titleEn: "Third Prize (Guangdong), Mati Cup Programming Contest",
         category: "competition"
+    },
+    {
+        date: "2026-08",
+        titleZh: "百度之星程序设计大赛全国总决赛银奖",
+        titleEn: "Silver Award (National Finals), Baidu Star Programming Contest (Astar)",
+        category: "competition"
+    },
+    {
+        date: "2026-08",
+        titleZh: "码蹄杯程序设计竞赛全国总决赛铜奖",
+        titleEn: "Bronze Award (National Finals), Mati Cup Programming Contest",
+        category: "competition"
+    },
+    {
+        date: "2026-10",
+        titleZh: "中国国际大学生创新大赛广东省铜奖",
+        titleEn: "Bronze Award (Guangdong Division), China International College Students' Innovation Competition",
+        category: "competition"
     }
 ];
 

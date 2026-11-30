@@ -56,10 +56,13 @@ function applyLanguage() {
         }
     });
 
+    const riLabel = document.getElementById('ri-label');
+    if (riLabel) {
+        riLabel.textContent = currentLang === 'zh' ? '研究方向' : 'Research Interests';
+    }
+
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-
     document.title = 'Xi Yu | 余玺';
-
     updateLangToggleUI();
 }
 
@@ -101,7 +104,6 @@ function initTheme() {
         });
     }
 
-    // 监听系统主题变化
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
         if (!localStorage.getItem('theme')) {
             document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
@@ -117,20 +119,14 @@ function initBackToTop() {
     if (!btn) return;
 
     const toggle = () => {
-        if (window.scrollY > 400) {
-            btn.classList.add('visible');
-        } else {
-            btn.classList.remove('visible');
-        }
+        btn.classList.toggle('visible', window.scrollY > 360);
     };
 
     window.addEventListener('scroll', toggle, { passive: true });
-
     btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
-
 
 /* ============================================
    渲染研究方向 / Render Research Interests
@@ -163,117 +159,43 @@ function initProgressBar() {
 }
 
 /* ============================================
-   滚动揭示 / Scroll Reveal (IntersectionObserver)
+   滚动揭示 / Scroll Reveal
    ============================================ */
+let revealObserver = null;
+
 function initRevealObserver() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                // 统计数字跳动
-                if (entry.target.classList.contains('stat-card')) {
-                    animateStatNumber(entry.target.querySelector('.stat-number'));
-                }
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -40px 0px'
-    });
-
-    // 观察所有带 .reveal 或 .reveal-stagger 的元素
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
-        observer.observe(el);
-    });
-
-    // 也观察统计卡片
-    document.querySelectorAll('.stat-card').forEach(el => {
-        observer.observe(el);
-    });
-}
-
-/* 统计数字跳动动画 */
-function animateStatNumber(el) {
-    if (!el || el.dataset.animated) return;
-    el.dataset.animated = 'true';
-
-    const finalText = el.textContent;
-    if (finalText === '—' || isNaN(parseInt(finalText))) return;
-
-    const target = parseInt(finalText);
-    const duration = 1200;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        // easeOutCubic
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-
-        el.textContent = current;
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        } else {
-            el.textContent = finalText;
-        }
-    }
-
-    requestAnimationFrame(update);
-}
-
-/* 动态添加 reveal 类 */
-function addRevealClasses() {
-    // 给 hero 内容加淡入
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-        heroContent.classList.add('reveal', 'revealed'); // hero 立即可见
-    }
-
-    // 给 section title 加 reveal
-    document.querySelectorAll('.section-title').forEach(title => {
-        title.classList.add('reveal');
-    });
-
-    // 给 about-content 子元素加 reveal
-    const aboutContent = document.querySelector('.about-content');
-    if (aboutContent) aboutContent.classList.add('reveal');
-
-    // 给 stat-card 加 reveal
-    document.querySelectorAll('.stat-card').forEach(card => {
-        card.classList.add('reveal');
-    });
-
-    // 重新观察新增的 reveal 元素
     refreshRevealObserver();
 }
 
-let revealObserver = null;
+function addRevealClasses() {
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+        heroContent.classList.add('reveal', 'revealed');
+    }
+
+    document.querySelectorAll('.section-title, .about-content, .stat-card').forEach(el => {
+        el.classList.add('reveal');
+    });
+
+    refreshRevealObserver();
+}
+
 function refreshRevealObserver() {
     if (!revealObserver) {
         revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('revealed');
-                    if (entry.target.classList.contains('stat-card')) {
-                        animateStatNumber(entry.target.querySelector('.stat-number'));
-                    }
                     revealObserver.unobserve(entry.target);
                 }
             });
         }, {
-            threshold: 0.15,
-            rootMargin: '0px 0px -40px 0px'
+            threshold: 0.08,
+            rootMargin: '0px 0px -24px 0px'
         });
     }
 
-    document.querySelectorAll('.reveal:not(.revealed), .reveal-stagger:not(.revealed)').forEach(el => {
-        revealObserver.observe(el);
-    });
-    document.querySelectorAll('.stat-card:not([data-observed])').forEach(el => {
-        el.dataset.observed = 'true';
+    document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
         revealObserver.observe(el);
     });
 }
@@ -282,14 +204,14 @@ function refreshRevealObserver() {
    渲染个人信息 / Render Personal Info
    ============================================ */
 function renderPersonalInfo() {
-    const emailLink = document.querySelector('.hero-link[href^="mailto:"]');
-    if (emailLink) emailLink.href = `mailto:${personalInfo.email}`;
+    const emailLink = document.getElementById('email-link');
+    const emailText = document.getElementById('email-text');
+    if (emailLink && personalInfo.email) emailLink.href = `mailto:${personalInfo.email}`;
+    if (emailText && personalInfo.email) emailText.textContent = personalInfo.email;
 
     const bioEl = document.getElementById('hero-bio');
     if (bioEl) {
-        const bio = currentLang === 'zh' ? personalInfo.bioZh : personalInfo.bioEn;
-        const emailHtml = `<br><span style="color:var(--color-text-muted);font-size:0.9rem;">📧 <a href="mailto:${personalInfo.email}" style="color:var(--color-text-muted);">${personalInfo.email}</a></span>`;
-        bioEl.innerHTML = bio + emailHtml;
+        bioEl.textContent = currentLang === 'zh' ? personalInfo.bioZh : personalInfo.bioEn;
     }
 
     const aboutPara = document.getElementById('about-paragraph');
@@ -306,7 +228,6 @@ function renderPersonalInfo() {
         if (title === 'GitHub') link.href = personalInfo.github;
         if (title === 'ORCID') link.href = personalInfo.orcid;
     });
-
 }
 
 /* ============================================
@@ -323,9 +244,6 @@ function renderNews() {
     }
     if (empty) empty.style.display = 'none';
 
-    const typeIcon = { paper: '📄', award: '🏆', talk: '🎤', other: '📌' };
-    const typeEmoji = { paper: '📄', award: '🏆', talk: '🎤', other: '📌' };
-
     const sorted = [...news].sort((a, b) => b.date.localeCompare(a.date));
 
     list.innerHTML = sorted.map(item => {
@@ -335,7 +253,6 @@ function renderNews() {
         return `
             <div class="news-item reveal">
                 <span class="news-date">${dateStr}</span>
-                <span class="news-dot">${typeEmoji[item.type] || '📌'}</span>
                 <span class="news-content">${currentLang === 'zh' ? item.contentZh : item.contentEn}</span>
             </div>
         `;
@@ -358,11 +275,9 @@ function renderExperience() {
     }
     if (empty) empty.style.display = 'none';
 
-    // 按时间倒序：至今项按开始时间排，已结束项按结束时间排，至今总在前面
     const sortedExp = [...experiences].sort((a, b) => {
         const parse = (p) => {
             const isOngoing = p.includes('至今') || p.includes('Present');
-            // 取时间段靠后的日期：至今用99，否则取结束日期
             const parts = p.replace(/[^\d.]/g, ' ').trim().split(/\s+/);
             const start = parseFloat(parts[0]) || 0;
             const end = isOngoing ? 9999.99 : (parseFloat(parts[1]) || 0);
@@ -370,12 +285,9 @@ function renderExperience() {
         };
         const pa = parse(a.periodZh);
         const pb = parse(b.periodZh);
-        // 至今优先
         if (pa.isOngoing && !pb.isOngoing) return -1;
         if (!pa.isOngoing && pb.isOngoing) return 1;
-        // 同为至今：按开始时间倒序
         if (pa.isOngoing && pb.isOngoing) return pb.start - pa.start;
-        // 同为已结束：按结束时间倒序
         return pb.end - pa.end;
     });
 
@@ -406,8 +318,6 @@ function renderAwards() {
     }
     if (empty) empty.style.display = 'none';
 
-    const categoryEmoji = { academic: '🎓', competition: '🏅', sport: '🏓', service: '🌟' };
-
     const sorted = [...awards].sort((a, b) => b.date.localeCompare(a.date));
 
     list.innerHTML = sorted.map(item => {
@@ -417,7 +327,6 @@ function renderAwards() {
         return `
             <div class="news-item reveal">
                 <span class="news-date">${dateStr}</span>
-                <span class="news-marker">${categoryEmoji[item.category] || '🏆'}</span>
                 <span class="news-content">${currentLang === 'zh' ? item.titleZh : item.titleEn}</span>
             </div>
         `;
@@ -435,22 +344,22 @@ function renderEducation() {
 
     timeline.innerHTML = education.map(item => `
         <div class="edu-card reveal">
-            <div class="edu-logo">
-                ${item.logo ? `<img src="${item.logo}" alt="">` : ''}
-            </div>
+            ${item.logo ? `<div class="edu-logo"><img src="${item.logo}" alt=""></div>` : ''}
             <div class="edu-body">
                 <div class="edu-title">
                     <strong>${escapeHtml(currentLang === 'zh' ? item.degreeZh : item.degreeEn)}</strong>
-                    — ${escapeHtml(currentLang === 'zh' ? item.schoolZh : item.schoolEn)},
+                    · ${escapeHtml(currentLang === 'zh' ? item.schoolZh : item.schoolEn)},
                     ${escapeHtml(currentLang === 'zh' ? item.departmentZh : item.departmentEn)}
                 </div>
                 <div class="edu-meta">
                     <span class="edu-period">${escapeHtml(currentLang === 'zh' ? item.periodZh : item.periodEn)}</span>
-                    ${item.gpa ? `<span class="edu-gpa">GPA ${item.gpa} · ${escapeHtml(currentLang === 'zh' ? item.gpaNoteZh : item.gpaNoteEn)}</span>` : ''}
+                    ${item.gpa ? `<span class="edu-gpa">GPA ${item.gpa} (${escapeHtml(currentLang === 'zh' ? item.gpaNoteZh : item.gpaNoteEn)})</span>` : ''}
                 </div>
             </div>
         </div>
     `).join('');
+
+    refreshRevealObserver();
 }
 
 /* ============================================
@@ -468,14 +377,12 @@ function renderStats() {
             ? personalInfo.citationCount
             : '—';
     }
-    // Scholar 链接
     if (scholarLink && personalInfo.googleScholar && personalInfo.googleScholar !== '#') {
         scholarLink.href = personalInfo.googleScholar;
         scholarLink.style.display = 'inline-block';
     } else if (scholarLink) {
         scholarLink.style.display = 'none';
     }
-    // 如果没有引用数也不显示scholar链接，隐藏整个统计卡片
     if (statCitations && personalInfo.citationCount === null && (!personalInfo.googleScholar || personalInfo.googleScholar === '#')) {
         statCitations.style.display = 'none';
     }
@@ -510,10 +417,9 @@ function renderPublications(filterType, filterYear) {
     }
     if (empty) empty.style.display = 'none';
 
-    // 年份导航
     if (yearNav) {
         const years = [...new Set(publications.map(p => p.year))].sort((a, b) => b - a);
-        const yearAllLabel = currentLang === 'zh' ? '全部年份' : 'All Years';
+        const yearAllLabel = currentLang === 'zh' ? '全部' : 'All';
         yearNav.innerHTML = `
             <button class="pub-year-btn ${year === 'all' ? 'active' : ''}" data-year="all">${yearAllLabel}</button>
             ${years.map(y => `
@@ -527,7 +433,6 @@ function renderPublications(filterType, filterYear) {
         });
     }
 
-    // 论文卡片
     list.innerHTML = sorted.map((pub, i) => `
         <div class="pub-item reveal">
             <div class="pub-thumb ${pub.teaser ? 'has-thumb' : ''}">
@@ -537,28 +442,36 @@ function renderPublications(filterType, filterYear) {
                 <div class="pub-title">${escapeHtml(pub.title)}</div>
                 <div class="pub-authors">${pub.authors}</div>
                 <div class="pub-venue">
-                    ${escapeHtml(pub.venue)} (${pub.year})
-                    <span class="pub-badge badge-${pub.type}">${t('pubs.type.' + pub.type)}</span>
-                    ${pub.note ? `<span style="color:var(--color-primary);font-weight:600;font-size:0.78rem;">🏆 ${escapeHtml(pub.note)}</span>` : ''}
+                    <span>${escapeHtml(pub.venue)}, ${pub.year}</span>
+                    <span class="pub-badge">${t('pubs.type.' + pub.type)}</span>
+                    ${pub.note ? `<span class="pub-note">${escapeHtml(pub.note)}</span>` : ''}
                 </div>
                 <div class="pub-links">
-                    ${pub.links.paper ? `<a href="${pub.links.paper}" class="pub-link" target="_blank">📄 Paper</a>` : ''}
-                    ${pub.links.pdf ? `<a href="${pub.links.pdf}" class="pub-link pdf" target="_blank">📥 PDF</a>` : ''}
-                    ${pub.links.code ? `<a href="${pub.links.code}" class="pub-link" target="_blank">💻 Code</a>` : ''}
-                    ${pub.links.doi ? `<a href="${pub.links.doi}" class="pub-link" target="_blank">🔗 DOI</a>` : ''}
-                    ${pub.links.slides ? `<a href="${pub.links.slides}" class="pub-link" target="_blank">📊 Slides</a>` : ''}
+                    ${pub.links && pub.links.paper ? `<a href="${pub.links.paper}" class="pub-link" target="_blank" rel="noopener noreferrer">Paper</a>` : ''}
+                    ${pub.links && pub.links.pdf ? `<a href="${pub.links.pdf}" class="pub-link" target="_blank" rel="noopener noreferrer">PDF</a>` : ''}
+                    ${pub.links && pub.links.code ? `<a href="${pub.links.code}" class="pub-link" target="_blank" rel="noopener noreferrer">Code</a>` : ''}
+                    ${pub.links && pub.links.doi ? `<a href="${pub.links.doi}" class="pub-link" target="_blank" rel="noopener noreferrer">DOI</a>` : ''}
+                    ${pub.links && pub.links.slides ? `<a href="${pub.links.slides}" class="pub-link" target="_blank" rel="noopener noreferrer">Slides</a>` : ''}
+                    ${pub.bibtex ? `<button type="button" class="pub-link bibtex-toggle" data-bib-idx="${i}">BibTeX</button>` : ''}
                 </div>
+                ${pub.bibtex ? `<pre class="pub-bibtex" id="bib-${i}">${escapeHtml(pub.bibtex)}</pre>` : ''}
             </div>
         </div>
     `).join('');
 
-    // 高亮自己名字
     document.querySelectorAll('.pub-authors').forEach(el => {
-        el.innerHTML = el.innerHTML.replace(/&lt;me&gt;(.+?)&lt;\/me&gt;/g,
-            '<span class="me">$1</span>');
+        el.innerHTML = el.innerHTML
+            .replace(/&lt;me&gt;(.+?)&lt;\/me&gt;/g, '<span class="me">$1</span>')
+            .replace(/<me>(.+?)<\/me>/g, '<span class="me">$1</span>');
     });
 
-    // 重新观察新渲染的 reveal 元素
+    list.querySelectorAll('.bibtex-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const box = document.getElementById(`bib-${btn.dataset.bibIdx}`);
+            if (box) box.classList.toggle('open');
+        });
+    });
+
     refreshRevealObserver();
 }
 
@@ -599,11 +512,7 @@ function initNavigation() {
     const linkItems = navLinks?.querySelectorAll('a');
 
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 10) {
-            navbar?.classList.add('scrolled');
-        } else {
-            navbar?.classList.remove('scrolled');
-        }
+        navbar?.classList.toggle('scrolled', window.scrollY > 10);
         updateActiveNav();
     }, { passive: true });
 

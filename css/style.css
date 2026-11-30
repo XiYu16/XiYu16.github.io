@@ -313,11 +313,17 @@ img {
 }
 
 .hero-bio {
-    font-size: 0.935rem;
+    font-size: 0.92rem;
     color: var(--color-text-secondary);
-    line-height: 1.75;
+    line-height: 1.65;
     margin-bottom: 20px;
-    max-width: 560px;
+}
+
+.hero-bio-line {
+    display: block;
+}
+.hero-bio-line + .hero-bio-line {
+    margin-top: 4px;
 }
 
 .hero-links {

@@ -218,7 +218,11 @@ function renderPersonalInfo() {
 
     const bioEl = document.getElementById('hero-bio');
     if (bioEl) {
-        bioEl.textContent = currentLang === 'zh' ? personalInfo.bioZh : personalInfo.bioEn;
+        const bioText = currentLang === 'zh' ? personalInfo.bioZh : personalInfo.bioEn;
+        bioEl.innerHTML = bioText
+            .split('\n')
+            .map(line => `<span class="hero-bio-line">${escapeHtml(line)}</span>`)
+            .join('');
     }
 
     const aboutPara = document.getElementById('about-paragraph');

@@ -228,8 +228,8 @@ function renderPersonalInfo() {
     const aboutPara = document.getElementById('about-paragraph');
     if (aboutPara) {
         aboutPara.innerHTML = currentLang === 'zh'
-            ? `我是<strong>深圳技术大学未来技术学院</strong>2025级本科生，现于<strong>IID-个性化智能实验室</strong>担任本科生研究助理（指导教师：何秀强教授、唐兴副教授）。我的研究兴趣主要聚焦于<span class="hl">大模型智能体（Agent）</span>、<span class="hl">智能体记忆（Memory）</span>、<span class="hl">个性化智能</span>以及<span class="hl">机器学习</span>相关方法。`
-            : `I am an undergraduate student (Class of 2025) at the <strong>Future Technology School, Shenzhen Technology University</strong>, and an Undergraduate Research Assistant at the <strong>IID — Personalized Intelligence Lab</strong> under the supervision of Prof. Xiuqiang He and Assoc. Prof. Xing Tang. My research focuses on <span class="hl">LLM agents</span>, <span class="hl">agent memory</span>, <span class="hl">personalization</span>, and <span class="hl">machine learning</span>.`;
+            ? `我是<strong>深圳技术大学未来技术学院</strong>2025级本科生，现于<strong>IID-个性化智能实验室</strong>担任本科生研究助理（指导教师：何秀强教授、唐兴教授）。我的研究兴趣主要聚焦于<span class="hl">大模型智能体（Agent）</span>、<span class="hl">智能体记忆（Memory）</span>、<span class="hl">个性化智能</span>以及<span class="hl">机器学习</span>相关方法。`
+            : `I am an undergraduate student (Class of 2025) at the <strong>Future Technology School, Shenzhen Technology University</strong>, and an Undergraduate Research Assistant at the <strong>IID — Personalized Intelligence Lab</strong> under the supervision of Prof. Xiuqiang He and Prof. Xing Tang. My research focuses on <span class="hl">LLM agents</span>, <span class="hl">agent memory</span>, <span class="hl">personalization</span>, and <span class="hl">machine learning</span>.`;
     }
 
     const links = document.querySelectorAll('.hero-link');

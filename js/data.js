@@ -33,8 +33,8 @@ const personalInfo = {
 const news = [
     {
         date: "2026-12-24",
-        contentZh: '我们的论文 <em>SteadFast: Separating Slow Intent and Fast Context for Robust Long-Horizon Personal Agents</em> 被 <a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust" target="_blank" rel="noopener noreferrer">AAAI 2027 Workshop MultiRobust</a> 接收。',
-        contentEn: 'Our paper <em>SteadFast: Separating Slow Intent and Fast Context for Robust Long-Horizon Personal Agents</em> has been accepted at the <a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust" target="_blank" rel="noopener noreferrer">AAAI 2027 Workshop MultiRobust</a>.',
+        contentZh: '论文 <em>SteadFast: Separating Slow Intent and Fast Context for Robust Long-Horizon Personal Agents</em> 被 <a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust" target="_blank" rel="noopener noreferrer">AAAI 2027 Workshop MultiRobust</a> 接收。',
+        contentEn: 'Our paper <em>SteadFast: Separating Slow Intent and Fast Context for Robust Long-Horizon Personal Agents</em> has been accepted at <a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust" target="_blank" rel="noopener noreferrer">AAAI 2027 Workshop MultiRobust</a>.',
         type: "paper"
     },
     {

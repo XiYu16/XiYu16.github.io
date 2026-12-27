@@ -423,6 +423,13 @@ img {
     color: var(--color-text-secondary);
     line-height: 1.65;
 }
+#news .news-content a {
+    color: inherit;
+}
+#news .news-content a:hover,
+#news .news-content a:focus-visible {
+    text-decoration: underline;
+}
 .news-content strong {
     font-weight: 600;
     color: var(--color-text);

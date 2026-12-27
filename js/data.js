@@ -18,7 +18,7 @@ const personalInfo = {
     googleScholar: "https://scholar.google.com/citations?user=BSnzX8MAAAAJ",
     scholarId: "BSnzX8MAAAAJ",
     github: "https://github.com/XiYu16",
-    orcid: "#",           // 替换为你的 ORCID 链接
+    orcid: "https://orcid.org/0009-0007-4040-7357",
     citationCount: null,  // 引用次数，填数字自动显示；填 null 则隐藏
 };
 

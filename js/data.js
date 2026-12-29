@@ -226,6 +226,7 @@ const publications = [
         year: 2026,
         type: "journal",
         links: {
+            pdf: "files/luan2026human.pdf"
         },
         tags: ["Physical Intelligence", "Human–Robot Collaboration"],
         note: "Accepted 2026.11.27",
